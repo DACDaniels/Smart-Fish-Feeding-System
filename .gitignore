@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# Database
+fish_feeding.db
+
+# Videos (raw footage)
+videos/
+
+# IDE / editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store

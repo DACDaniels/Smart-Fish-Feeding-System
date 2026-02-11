@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Smart Fish Feeding — Biomass Intelligence</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+
+<body>
+
+<!-- ===============================
+     HEADER
+================================ -->
+<header class="app-header">
+    <div class="header-left">
+        <h1>Smart Fish Feeding</h1>
+        <p class="subtitle">Biomass-Driven Decision System</p>
+    </div>
+
+    <div class="header-right">
+        <span class="pond-label">Pond A · Male Tilapia</span>
+    </div>
+</header>
+
+<!-- ===============================
+     HERO DECISION PANEL
+================================ -->
+<section class="hero-decision">
+    <h2 class="hero-title">Feeding Guidance</h2>
+
+    <div id="feed-reco" class="hero-action">HOLD</div>
+
+    <div id="feed-amount" class="hero-amount">
+        Estimated feed: --
+    </div>
+
+    <div id="feed-confidence" class="hero-confidence">
+        --
+    </div>
+
+    <div class="hero-meta">
+        <span id="session-time">Not feeding</span>
+    </div>
+</section>
+
+<!-- ===============================
+     LIVE VIDEO STREAM (REAL VIDEO)
+================================ -->
+<section class="live-feed">
+    <h3>Live Feeding View</h3>
+    <!-- 🔴 THIS IS THE CRITICAL LINE -->
+    <img src="/video_feed" class="live-video"/>
+</section>
+
+<!-- ===============================
+     SESSION SUMMARY CARD
+================================ -->
+<section class="summary-card" id="session-summary" style="display:none;">
+    <h3>Session Summary</h3>
+
+    <div class="summary-grid">
+        <div>
+            <span class="summary-label">Duration</span>
+            <span id="sum-duration">--</span>
+        </div>
+
+        <div>
+            <span class="summary-label">Feed Used</span>
+            <span id="sum-feed">--</span>
+        </div>
+
+        <div>
+            <span class="summary-label">Avg Response</span>
+            <span id="sum-rbp">--</span>
+        </div>
+
+        <div>
+            <span class="summary-label">Session Quality</span>
+            <span id="sum-quality">--</span>
+        </div>
+    </div>
+</section>
+
+<!-- ===============================
+     BIOMASS + SESSION CONTROL
+================================ -->
+<section class="status-grid">
+
+    <!-- Biomass Gauge -->
+    <div class="biomass-card">
+        <h3>Relative Biomass Status</h3>
+
+        <div class="biomass-gauge">
+            <div id="rbp-bar" class="biomass-fill"></div>
+            <div class="biomass-center">
+                <span id="rbp-value">RBP: 0</span>
+            </div>
+        </div>
+
+        <p class="biomass-note">
+            Estimated from feeding response patterns
+        </p>
+    </div>
+
+    <!-- Session Control -->
+    <div class="session-card">
+        <h3>Feeding Session</h3>
+
+        <div id="decision" class="session-status">IDLE</div>
+
+        <div class="session-buttons">
+            <button id="startBtn" class="btn-primary">
+                Start Feeding Session
+            </button>
+            <button id="stopBtn" class="btn-danger" disabled>
+                End Session
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ===============================
+     BIOMASS TREND
+================================ -->
+<section class="trend-section">
+    <h3>Biomass Growth Over Time</h3>
+
+    <canvas id="biomassChart" height="120"></canvas>
+
+    <p class="trend-note">
+        Relative biomass inferred from historical feeding response.
+        Accuracy improves as more sessions are recorded.
+    </p>
+</section>
+
+<!-- ===============================
+     FOOTER
+================================ -->
+<footer class="app-footer">
+    <p>
+        Offline-first · Computer Vision Assisted · Designed for Small-Scale Aquaculture
+    </p>
+</footer>
+
+<!-- ===============================
+     APP SCRIPT
+================================ -->
+<script src="/static/js/app.js"></script>
+
+</body>
+</html>
